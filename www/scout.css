@@ -45,3 +45,7 @@ img.robot-location{max-width:20em;border:1px solid var(--main-border-color)}
 .scout-field{display:block;margin:.25em 0}
 .scout-field input{width:calc(100% - 1em)}
 .scout-field .scout-team{width:8em}
+.batch-counter{display:inline-block;vertical-align:middle}
+.batch-row{display:block;white-space:nowrap}
+.batch-row button{min-width:3em;min-height:2.6em;margin:.15em;font-weight:bold;touch-action:manipulation}
+.batch-row+.batch-row button{min-height:2em;opacity:.8}

@@ -1006,7 +1006,7 @@ function countHandler(e){
 		animateChangeFloater(change, e)
 		inputChanged(input.val(val),change)
 		parent.find('.count').each(countHandler)
-	} else if (!count.is('input')){
+	} else if (!count.is('input,.batch-count')){
 		if(/down/.test(count.attr('src'))){
 			count.css('visibility', val<=min?'hidden':'visible');
 		} else {
@@ -1014,6 +1014,26 @@ function countHandler(e){
 		}
 	}
 	return false
+}
+
+// Adds buttons beside each <input name=... data-batch=1,5,10>, one to add and one to take back each amount.
+// They always stay visible. The input's min and max still limit the count.
+function setupBatchCounters(){
+	$('input[data-batch]').each(function(){
+		var input = $(this),
+		amounts = input.attr('data-batch').split(',').map(n=>parseInt(n)).filter(n=>n>0),
+		counter = $('<span class=batch-counter>')
+		;[1,-1].forEach(sign=>{
+			var row = $('<span class=batch-row>')
+			amounts.forEach(n=>{
+				row.append($('<button type=button class="count batch-count">')
+					.attr({'data-input':input.attr('name'),'data-value':sign*n})
+					.text((sign>0?'+':'-')+n))
+			})
+			counter.append(row)
+		})
+		input.after(counter)
+	})
 }
 
 function animateChangeFloater(change, relative){
@@ -1611,6 +1631,8 @@ $(document).ready(function(){
 		eventMatches = em
 		showScreen()
 	})
+
+	setupBatchCounters()
 
 	$("label").click(labelClicked)
 
